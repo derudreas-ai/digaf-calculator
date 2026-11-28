@@ -1,0 +1,24 @@
+{
+  "id": "/digaf-calculator/",
+  "name": "Digaf Dereje Calculator",
+  "short_name": "Dical",
+  "description": "Loan and amortization calculator for loan officers.",
+  "start_url": "/digaf-calculator/index.html",
+  "scope": "/digaf-calculator/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#b800ff",
+  "theme_color": "#00ecff",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
