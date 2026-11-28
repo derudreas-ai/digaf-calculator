@@ -1,7 +1,7 @@
 {
   "id": "/digaf-calculator/",
-  "name": "Digaf Dereje Calculator",
-  "short_name": "Dical",
+  "name": "digaf dereje calculator",
+  "short_name": "dical",
   "description": "Loan and amortization calculator for loan officers.",
   "start_url": "/digaf-calculator/index.html",
   "scope": "/digaf-calculator/",
