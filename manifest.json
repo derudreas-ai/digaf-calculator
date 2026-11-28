@@ -2,13 +2,20 @@
   "background_color": "#c700ff",
   "dir": "ltr",
   "display": "standalone",
-  "name": "digaf-calculator",
+  "name": "Digaf Calculator",
   "orientation": "any",
-  "scope": "/digaf-calculator",
+  "scope": "/digaf-calculator/",
   "short_name": "didec",
-  "start_url": "/digaf-calculator",
+  "start_url": "/digaf-calculator/index.html",
   "theme_color": "#2f123b",
-  "id": "digaf-calculator",
-  "description": "digaf-calculator",
-  "lang": "en"
+  "id": "/digaf-calculator/",
+  "description": "Loan and amortization calculator for Digaf Microfinance loan officers.",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
