@@ -1,57 +1,28 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123b35"><title>Digaf Loan Calculator</title>
+[11/29/2026 3:02 AM] Dere: <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b35"><title>Digaf Muya Collateral & Minda and Muya 365 Loan Calculator</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#172b27;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#123b35;color:white;padding:22px 18px 26px}header h1{font-size:21px;margin:0 0 5px}header p{margin:0;opacity:.85}
-main{max-width:620px;margin:auto;padding:16px}.card{background:white;border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 2px 10px #102a2010}
-h2{font-size:17px;margin:0 0 13px}.field{margin:10px 0}.field label{display:block;font-size:13px;color:#52645f;margin-bottom:5px}
-input{width:100%;padding:12px;border:1px solid #cbd6d2;border-radius:10px;font-size:16px;background:white;color:#172b27}
-.hero{background:#dceee8}.hero small{font-weight:700;letter-spacing:.04em}.hero strong{display:block;font-size:30px;margin:5px 0}.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #edf0ef}.row:last-child{border:0}.row b{text-align:right}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#123b35;color:white;font-size:16px;font-weight:650}
-.note{font-size:12px;line-height:1.5;color:#63716d}
-</style></head><link rel="manifest" href="manifest.json"><body>
-<header><h1>DIGAF MICROFINANCE</h1><p>Loan Calculator · Automatic Excel-based calculations</p></header>
-<main>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#172b27;font:16px system-ui}header{background:#123b35;color:white;padding:22px 18px}header h1{font-size:21px;margin:0 0 5px}header p{margin:0;opacity:.85}main{max-width:650px;margin:auto;padding:16px}.card{background:white;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #102a2010}h2{font-size:17px;margin:0 0 13px}.field{margin:10px 0}.field label{display:block;font-size:13px;color:#52645f;margin-bottom:5px}select,input{width:100%;padding:12px;border:1px solid #cbd6d2;border-radius:10px;font-size:16px}.hero{background:#dceee8}.hero small{font-weight:700}.hero strong{display:block;font-size:30px;margin:5px 0}.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #edf0ef}.row b{text-align:right}button{width:100%;padding:13px;border:0;border-radius:10px;background:#123b35;color:white;font-size:16px;font-weight:650}.note{font-size:12px;line-height:1.5;color:#63716d}table{border-collapse:collapse;min-width:690px;width:100%;font-size:12px}th,td{padding:7px 5px;border-bottom:1px solid #edf0ef;text-align:right}th:first-child,td:first-child{text-align:center}
+</style></head><link rel="manifest" href="manifest.json"><body><header><h1>DIGAF MICROFINANCE</h1><select id="mode"><option value="32">Muya Collateral</option><option value="24">Minda and Muya 365</option></select><p>Muya Collateral & Minda and Muya 365 Loan Calculator · Excel-based</p></header><main>
 <section class="card"><h2>Loan inputs</h2>
-<div class="field"><label>Loan amount (ETB)</label><input id="p" type="number" min="0" step="0.01" value="47565"></div>
-<div class="field"><label>Repayment period (months)</label><input id="n" type="number" min="1" step="1" value="12"></div>
-<div class="field"><label>Annual interest rate (%)</label><input id="r" type="number" min="0" step="0.01" value="24"></div>
+<div class="field"><label>Loan amount (ETB)</label><input id="p" type="number" min="0" value="1000000"></div>
+<div class="field"><label>Repayment period (months)</label><input id="n" type="number" min="1" value="12"></div>
+<div class="field"><label>Annual interest rate (%)</label><input id="r" type="number" min="0" step=".01" value="32"></div>
 <h2 style="margin-top:18px">Charges and rates</h2>
-<div class="field"><label>Service charge (%)</label><input id="s" type="number" min="0" step="0.01" value="9"></div>
-<div class="field"><label>VAT on service charge (%)</label><input id="v" type="number" min="0" step="0.01" value="15"></div>
-<div class="field"><label>Life insurance (%)</label><input id="i" type="number" min="0" step="0.01" value="5"></div>
-<div class="field"><label>Stamp duty (ETB)</label><input id="d" type="number" min="0" step="0.01" value="5"></div>
-<div class="field"><label>Disaster recovery (%)</label><input id="x" type="number" min="0" step="0.01" value="1"></div>
-</section>
-<section class="card hero"><small>MONTHLY REPAYMENT</small><strong id="monthly">ETB 4,497.73</strong><div class="row"><span>Total repayment</span><b id="total">ETB 53,972.73</b></div><div class="row"><span>Total interest</span><b id="interest">ETB 6,407.73</b></div></section>
-<section class="card"><h2>Calculation summary</h2>
-<div class="row"><span>Service charge</span><b id="service"></b></div>
-<div class="row"><span>VAT</span><b id="vat"></b></div>
-<div class="row"><span>Life insurance</span><b id="insurance"></b></div>
-<div class="row"><span>Stamp duty</span><b id="stamp"></b></div>
-<div class="row"><span>Disaster recovery</span><b id="disaster"></b></div>
-<div class="row"><span><b>Total charges</b></span><b id="charges"></b></div>
-<div class="row"><span><b>Cash on hand (net)</b></span><b id="cash"></b></div>
-<div class="row"><span><b>Salary guarantee (3 installments)</b></span><b id="salary"></b></div>
-</section>
-<section class="card"><h2>Monthly amortization schedule</h2>
-<p class="note">Reducing-balance schedule: monthly interest is calculated on the opening balance; the rest of the installment reduces principal.</p>
-<div style="overflow-x:auto"><table id="schedule" style="border-collapse:collapse;min-width:680px;width:100%;font-size:12px">
-<thead><tr><th>Month</th><th>Opening balance</th><th>Installment</th><th>Interest</th><th>Principal</th><th>Closing balance</th></tr></thead><tbody id="scheduleBody"></tbody></table></div>
-<p class="note" id="scheduleTotal"></p>
-</section>
-<button id="reset">Reset to Excel defaults</button>
-<p class="note">This calculator reproduces the supplied Excel workbook's formulas. Confirm applicable fees and rates with your institution before using this estimate.</p>
-</main>
+<div class="field"><label>Service charge (%)</label><input id="s" type="number" min="0" step=".01" value="10"></div>
+<div class="field"><label>VAT on service charge (%)</label><input id="v" type="number" min="0" step=".01" value="15"></div>
+<div class="field"><label>Life insurance (%) — blank in Excel treated as 0</label><input id="i" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>Stamp duty (% for Muya Collateral, ETB for Minda and Muya 365)</label><input id="d" type="number" min="0" step=".01" value="1"></div>
+<div class="field"><label>Disaster recovery (%)</label><input id="x" type="number" min="0" step=".01" value="1"></div></section>
+<section class="card hero"><small>MONTHLY REPAYMENT</small><strong id="monthly"></strong><div class="row"><span>Total repayments</span><b id="total"></b></div><div class="row"><span>Total interest</span><b id="interest"></b></div></section>
+<section class="card"><h2>Calculation summary</h2><div class="row"><span>Service charge</span><b id="service"></b></div><div class="row"><span>VAT</span><b id="vat"></b></div><div class="row"><span>Life insurance</span><b id="insurance"></b></div><div class="row"><span>Stamp duty</span><b id="stamp"></b></div><div class="row"><span>Disaster recovery</span><b id="disaster"></b></div><div class="row"><b>Total charges</b><b id="charges"></b></div><div class="row"><b>Cash on hand</b><b id="cash"></b></div><div class="row"><b>Salary guarantee (3 installments)</b><b id="salary"></b></div></section>
+<section class="card"><h2>Monthly amortization schedule</h2><p class="note">Reducing-balance schedule: monthly interest is calculated on the opening balance; the rest of the installment reduces principal.</p><div style="overflow-x:auto"><table><thead><tr><th>Month</th><th>Opening balance</th><th>Installment</th><th>Interest</th><th>Principal</th><th>Closing balance</th></tr></thead><tbody
+[11/29/2026 3:02 AM] Dere: id="scheduleBody"></tbody></table></div><p class="note" id="scheduleTotal"></p></section>
+<button id="reset">Reset to Excel defaults</button><p class="note">In the uploaded workbook, the life-insurance input cell B8 is blank and calculates as zero. Stamp duty is a 1% loan-amount charge according to the workbook. Confirm these settings and repayment method with Digaf policy before live use.</p></main>
 <script>
-const ids=['p','n','r','s','v','i','d','x'];const fmt=x=>'ETB '+(Number.isFinite(x)?x:0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-function calc(){let [p,n,r,s,v,i,d,x]=ids.map(k=>Math.max(0,Number(document.getElementById(k).value)||0));n=Math.max(1,Math.floor(n));let mr=r/100/12, m=mr===0?p/n:p*mr/(1-Math.pow(1+mr,-n)),t=m*n,int=t-p,sc=p*s/100,vat=sc*v/100,ins=p*i/100,dis=p*x/100,ch=sc+vat+ins+d+dis;
-let out={monthly:m,total:t,interest:int,service:sc,vat,insurance:ins,stamp:d,disaster:dis,charges:ch,cash:p-ch,salary:m*3};for(let [k,val] of Object.entries(out))document.getElementById(k).textContent=fmt(val);
-let bal=p, rows=[], paid=0; for(let month=1;month<=n && bal>0.005;month++){let opening=bal, intr=opening*mr, pay=Math.min(m,opening+intr), prin=Math.max(0,pay-intr);bal=Math.max(0,opening-prin);if(month===n||bal<0.005)bal=0;paid+=pay;rows.push([month,opening,pay,intr,prin,bal]);}
-document.getElementById('scheduleBody').innerHTML=rows.map(row=>'<tr>'+row.map((v,j)=>'<td style="padding:7px 5px;border-bottom:1px solid #edf0ef;text-align:'+(j===0?'center':'right')+'">'+(j===0?v:fmt(v))+'</td>').join('')+'</tr>').join('');
-document.getElementById('scheduleTotal').textContent='Total scheduled payments: '+fmt(paid)+' | Remaining balance: '+fmt(rows.length?rows[rows.length-1][5]:0);
-}
-ids.forEach(k=>document.getElementById(k).addEventListener('input',calc));
-document.getElementById('reset').onclick=()=>{['47565','12','24','9','15','5','5','1'].forEach((v,i)=>document.getElementById(ids[i]).value=v);calc()};calc();
+const mode=document.getElementById("mode");const ids=['p','n','r','s','v','i','d','x'],fmt=x=>'ETB '+(Number.isFinite(x)?x:0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){let [p,n,r,s,v,i,d,x]=ids.map(k=>Math.max(0,Number(document.getElementById(k).value)||0));n=Math.max(1,Math.min(600,Math.floor(n)));let mr=r/1200,m=mr===0?p/n:p*mr/(1-Math.pow(1+mr,-n)),t=m*n,sc=p*s/100,vat=sc*v/100,ins=p*i/100,stamp=mode.value==="32"?p*d/100:d,dis=p*x/100,ch=sc+vat+ins+stamp+dis;
+let vals={monthly:m,total:t,interest:t-p,service:sc,vat,insurance:ins,stamp,disaster:dis,charges:ch,cash:p-ch,salary:m*3};Object.entries(vals).forEach(([k,val])=>document.getElementById(k).textContent=fmt(val));
+let bal=p,rows=[],paid=0;for(let month=1;month<=n&&bal>.005;month++){let opening=bal,intr=opening*mr,pay=Math.min(m,opening+intr),prin=Math.max(0,pay-intr);bal=Math.max(0,opening-prin);if(month===n||bal<.005)bal=0;paid+=pay;rows.push([month,opening,pay,intr,prin,bal]);}
+document.getElementById('scheduleBody').innerHTML=rows.map(a=>'<tr>'+a.map((v,j)=>'<td>'+(j===0?v:fmt(v))+'</td>').join('')+'</tr>').join('');
+document.getElementById('scheduleTotal').textContent='Scheduled total: '+fmt(paid)+' | Closing balance: '+fmt(rows.length?rows[rows.length-1][5]:0)}
+mode.onchange=()=>{let v=mode.value==='32'?[1000000,12,32,10,15,0,1,1]:[47565,12,24,9,15,5,5,1];v.forEach((v,i)=>document.getElementById(ids[i]).value=v);calc()};ids.forEach(k=>document.getElementById(k).addEventListener('input',calc));document.getElementById('reset').onclick=()=>{mode.onchange()};calc();
 </script></body></html>
